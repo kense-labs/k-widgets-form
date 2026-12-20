@@ -14,5 +14,6 @@ fn main() {
     fields[2].enabled = false;
     assert(widgets_form::validate_form(fields[..], labels[..], valid[..], true, 1, 2, "Enter", b) == 1 && b.submits == 0);
     assert(widgets_form::form_diagnostic(widgets_form::validate_form(fields[..], labels[..], valid[..], true, 1, -1, "Enter", a)) == "invalid form" && a.submits == 1);
+    assert(widgets_form::form_diagnostic(1) == "focus changed" && widgets_form::form_diagnostic(2) == "submitted" && widgets_form::form_diagnostic(3) == "required" && widgets_form::form_diagnostic(0) == "idle");
     print("E2E OK");
 }
