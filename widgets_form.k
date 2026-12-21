@@ -2,15 +2,15 @@ namespace widgets_form;
 import std;
 struct Field { enabled: bool = true, required: bool = false, }
 struct Form { focus: i64 = -1, invalid: i64 = -1, submits: i64 = 0, }
-fn form_diagnostic(rc: i64) -> const u8[:] {
+inline fn form_diagnostic(rc: i64) -> const u8[:] {
     if rc == -1 { return "invalid form"; } if rc == -2 { return "missing label"; } if rc == -3 { return "unknown key"; } if rc == -4 { return "counter exhausted"; }
     if rc == 1 { return "focus changed"; } if rc == 2 { return "submitted"; } if rc == 3 { return "required"; } return "idle";
 }
-fn announce(labels: const u8[:][:], form: Form, out: u8[>..]&) -> bool {
+inline fn announce(labels: const u8[:][:], form: Form, out: u8[>..]&) -> bool {
     if form.focus < 0 || form.focus >= labels.len { return false; }
     out.append(labels[form.focus]); if form.focus == form.invalid { out.append(" (required)"); } return true;
 }
-fn validate_form(fields: const Field[:], labels: const u8[:][:], values: const u8[:][:], enabled: bool, top: i64, rows: i64, key: const u8[:], form: Form&) -> i64 {
+inline fn validate_form(fields: const Field[:], labels: const u8[:][:], values: const u8[:][:], enabled: bool, top: i64, rows: i64, key: const u8[:], form: Form&) -> i64 {
     let n = fields.len;
     if n > 256 || labels.len != n || values.len != n || top < 0 || top > n || rows < 0 || rows > 256 || form.focus < -1 || form.focus >= n || form.submits < 0 { return -1; }
     if key != "Tab" && key != "Shift+Tab" && key != "Enter" && key != "Refresh" { return -3; }
